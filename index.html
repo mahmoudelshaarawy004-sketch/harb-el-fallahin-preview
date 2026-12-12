@@ -55,10 +55,10 @@ const HERO = { hp: 240, dmg: 15, rate: 0.8, speed: 92, range: 34, down: 12, rege
 // ---------- lands (names exactly as Mahmoud wrote them) ----------
 const LANDS = [
   { id: 1, name: 'الخضرا', gov: 'البحيره', roster: 'لصوص + عمالقة + رماة + غربان' },
-  { id: 2, name: 'ارض الاهرامات', gov: 'الجيزة', roster: 'ناس فراعنه' },
-  { id: 3, name: 'ارض المعبد', gov: 'الاقصر', roster: 'ناس حجاره' },
-  { id: 4, name: 'التلج', gov: 'دمياط', roster: 'ناس تلج' },
-  { id: 5, name: 'النار', gov: 'اسيوط', roster: 'ناس نار' },
+  { id: 2, name: 'ارض الاهرامات', short: 'الاهرامات', gov: 'الجيزة', roster: 'ناس فراعنه' },
+  { id: 3, name: 'ارض المعبد', short: 'المعبد', gov: 'الاقصر', roster: 'ناس حجاره' },
+  { id: 4, name: 'التلج', short: 'التلج', gov: 'دمياط', roster: 'ناس تلج' },
+  { id: 5, name: 'النار', short: 'النار', gov: 'اسيوط', roster: 'ناس نار' },
 ];
 function landOf(id) { return LANDS[Math.max(0, Math.min(4, Math.floor((id - 1) / 10)))]; }
 
@@ -1781,21 +1781,24 @@ function star(cx, cy, r) {
 
 function drawLandStrip() {
   const lands = E.LANDS || [];
-  const y = H - 54, h = 42;
+  const y = H - 62, h = 52;
   ctx.save();
-  ctx.fillStyle = 'rgba(12,9,6,.7)'; roundRect(6, y - 6, W - 12, h + 12, 10); ctx.fill();
-  const n = 4, gap = 6, cw = (W - 24 - gap * (n - 1)) / n;
+  ctx.fillStyle = 'rgba(10,8,5,.82)'; roundRect(4, y - 8, W - 8, h + 16, 12); ctx.fill();
+  const n = 4, gap = 6, cw = (W - 22 - gap * (n - 1)) / n;
   for (let k = 0; k < n; k++) {
     const L = lands[k + 1]; if (!L) continue;
-    const x = 12 + k * (cw + gap);
-    ctx.fillStyle = 'rgba(58,50,38,.9)'; roundRect(x, y, cw, h, 8); ctx.fill();
-    ctx.strokeStyle = 'rgba(120,104,80,.85)'; ctx.lineWidth = 1.5; ctx.stroke();
-    const lx = x + cw / 2, ly = y + 14;
-    ctx.strokeStyle = '#9a8f7a'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(lx, ly - 4, 4.2, Math.PI, 0); ctx.stroke();
-    ctx.fillStyle = '#9a8f7a'; roundRect(lx - 5.5, ly - 4, 11, 9, 2); ctx.fill();
-    ctx.fillStyle = '#c9bda4'; ctx.font = 'bold 8px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(L.name, x + cw / 2, y + 32);
+    const x = 11 + k * (cw + gap);
+    ctx.fillStyle = 'rgba(46,38,26,.96)'; roundRect(x, y, cw, h, 9); ctx.fill();
+    ctx.strokeStyle = 'rgba(196,170,116,.75)'; ctx.lineWidth = 1.5; ctx.stroke();
+    // lock at the top of the plate
+    const lx = x + cw / 2, ly = y + 13;
+    ctx.strokeStyle = '#d8c9a6'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(lx, ly - 4, 4, Math.PI, 0); ctx.stroke();
+    ctx.fillStyle = '#d8c9a6'; roundRect(lx - 5, ly - 4, 10, 8, 2); ctx.fill();
+    // name, large and bright
+    ctx.fillStyle = '#ffeccb'; ctx.font = 'bold 11px system-ui,sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(L.short || L.name, x + cw / 2, y + 36);
   }
   ctx.restore();
 }
